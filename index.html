@@ -986,7 +986,7 @@
           <h2>Let&rsquo;s put your brand <em>inside the city</em></h2>
         </div>
         <p>Marina New York City is committed to delivering exceptional value and measurable results for brand partners. Campaigns operate with full transparency and adhere to all New York State and City guidelines regarding influencer marketing and pay transparency.</p>
-        <p><strong>Investment:</strong> all campaigns are custom-built based on scope, creative direction, and usage. Expanded deliverables, team production, and paid media usage rights are quoted separately.</p>
+        <p><strong>Investment:</strong> all campaigns are custom-built based on scope, creative direction, and usage. Instagram Reels start at $2,000 with a complimentary Facebook repost, dedicated TikTok videos start at $1,200, and TikTok cross-posting is +30%. YouTube Shorts start at $1,500 for a dedicated Short, or +$600 to repost the same paid video to YouTube Shorts. Expanded deliverables, team production, and paid media usage rights are quoted separately.</p>
         <p>For inquiries and tailored proposals, please get in touch.</p>
         <div class="partner-actions">
           <a class="btn" href="mailto:info@marinanewyorkcity.com?subject=Partnership%20Inquiry%20-%20Media%20Kit">Start a Partnership</a>
@@ -1015,11 +1015,23 @@
           <p>Tick the deliverables you need and set quantities. The estimate updates as you go.</p>
         </div>
         <div class="calc-rows">
-          <div class="calc-row" data-kind="unit" data-price="2000" data-label="Instagram Reel">
+          <div class="calc-row" data-kind="unit" data-price="2000" data-label="Instagram Reel (Facebook repost complimentary)">
             <input class="calc-check" type="checkbox" id="calcReel" data-calc-check checked />
-            <label class="calc-name" for="calcReel"><b>Instagram Reel</b><span>From $2,000 each · Marina&rsquo;s confirmed base rate</span></label>
+            <label class="calc-name" for="calcReel"><b>Instagram Reel</b><span>From $2,000 each · Facebook repost complimentary</span></label>
             <span class="qty"><button type="button" data-dec aria-label="One fewer Reel">&minus;</button><output data-calc-qty>1</output><button type="button" data-inc aria-label="One more Reel">+</button></span>
             <span class="calc-price">$2,000</span>
+          </div>
+          <div class="calc-row" data-kind="unit" data-price="1500" data-label="YouTube Short">
+            <input class="calc-check" type="checkbox" id="calcShort" data-calc-check />
+            <label class="calc-name" for="calcShort"><b>YouTube Short</b><span>From $1,500 each · Dedicated sponsored Short</span></label>
+            <span class="qty"><button type="button" data-dec aria-label="One fewer YouTube Short">&minus;</button><output data-calc-qty>1</output><button type="button" data-inc aria-label="One more YouTube Short">+</button></span>
+            <span class="calc-price">$1,500</span>
+          </div>
+          <div class="calc-row" data-kind="unit" data-price="1200" data-label="Dedicated TikTok video">
+            <input class="calc-check" type="checkbox" id="calcTikTok" data-calc-check />
+            <label class="calc-name" for="calcTikTok"><b>Dedicated TikTok video</b><span>From $1,200 each</span></label>
+            <span class="qty"><button type="button" data-dec aria-label="One fewer TikTok video">&minus;</button><output data-calc-qty>1</output><button type="button" data-inc aria-label="One more TikTok video">+</button></span>
+            <span class="calc-price">$1,200</span>
           </div>
           <div class="calc-row" data-kind="unit" data-price="650" data-label="Story set (3 frames)">
             <input class="calc-check" type="checkbox" id="calcStory" data-calc-check />
@@ -1033,10 +1045,15 @@
             <span class="qty"><button type="button" data-dec aria-label="One fewer photo post">&minus;</button><output data-calc-qty>1</output><button type="button" data-inc aria-label="One more photo post">+</button></span>
             <span class="calc-price">$1,200</span>
           </div>
-          <div class="calc-row" data-kind="pct" data-price="0.30" data-label="Cross-posting to TikTok + Facebook">
+          <div class="calc-row" data-kind="pct" data-price="0.30" data-label="TikTok cross-post">
             <input class="calc-check" type="checkbox" id="calcCross" data-calc-check />
-            <label class="calc-name" for="calcCross"><b>Cross-posting to TikTok + Facebook</b><span>The same content, published natively on both platforms</span></label>
+            <label class="calc-name" for="calcCross"><b>TikTok cross-post</b><span>The same content, published natively on TikTok</span></label>
             <span class="calc-price">+30%</span>
+          </div>
+          <div class="calc-row" data-kind="flat" data-price="600" data-label="YouTube Shorts repost">
+            <input class="calc-check" type="checkbox" id="calcShortRepost" data-calc-check />
+            <label class="calc-name" for="calcShortRepost"><b>YouTube Shorts repost</b><span>The same paid video, reposted to YouTube Shorts</span></label>
+            <span class="calc-price">+$600</span>
           </div>
           <div class="calc-row" data-kind="pct" data-price="0.40" data-label="30-day paid usage rights">
             <input class="calc-check" type="checkbox" id="calcUsage" data-calc-check />
@@ -1065,7 +1082,7 @@
         <div class="calc-actions">
           <a class="btn" id="calcContact" href="mailto:info@marinanewyorkcity.com?subject=Partnership%20Inquiry%20-%20Campaign%20Estimate">Discuss This Campaign</a>
         </div>
-        <p class="calc-fine">The Instagram Reel rate is Marina&rsquo;s confirmed base rate. Story, photo, and add-on figures are starting estimates.</p>
+        <p class="calc-fine">The Instagram Reel rate is Marina&rsquo;s confirmed base rate, with the Facebook repost complimentary. YouTube Short, TikTok, story, photo, and add-on figures are starting estimates.</p>
       </div>
     </div>
     <div class="wrap">
@@ -1189,7 +1206,11 @@
         picked.push(row.getAttribute("data-label") + " · +" + Math.round(price * 100) + "%");
       } else if(kind === "flat"){
         flat += price * qty;
-        picked.push(row.getAttribute("data-label") + " x" + qty + " mo · " + money(price * qty));
+        if(row.querySelector(".qunit")){
+          picked.push(row.getAttribute("data-label") + " x" + qty + " mo · " + money(price * qty));
+        } else {
+          picked.push(row.getAttribute("data-label") + " · +" + money(price * qty));
+        }
       }
     });
     var total = content * (1 + pct) + flat;
